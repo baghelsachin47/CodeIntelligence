@@ -1,0 +1,24 @@
+docker compose --env-file ./.env -f docker/docker-compose.yml config
+docker compose --env-file ./.env -f docker/docker-compose.yml up -d
+
+docker ps
+docker exec -it codeintelligence bash
+psql -U admin -d codeintelligence
+
+-- Number of indexed symbols
+SELECT COUNT(*) FROM indexed_symbols;
+
+-- See a few indexed symbols
+SELECT symbol_type, qualified_name
+FROM indexed_symbols
+LIMIT 10;
+
+-- Symbols from a specific file
+SELECT qualified_name
+FROM indexed_symbols
+WHERE file_path LIKE '%parser.py%';
+
+-- Check embedding dimensions (later, when needed)
+SELECT vector_dims(embedding)
+FROM indexed_symbols
+LIMIT 1;

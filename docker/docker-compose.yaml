@@ -1,0 +1,26 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: codeintelligence
+    restart: always
+
+    env_file:
+      - ../.env
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    ports:
+      - "${POSTGRES_PORT}:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+      # Initialization scripts
+      - ./init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
+    name: codeintelligence-pgvector
