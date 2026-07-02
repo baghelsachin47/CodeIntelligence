@@ -76,3 +76,13 @@ class IndexChanges:
     @property
     def has_changes(self) -> bool:
         return bool(self.added or self.modified or self.deleted)
+
+
+@dataclass(slots=True)
+class IndexingResult:
+    indexed_files: int
+    indexed_symbols: int
+    added_files: int
+    modified_files: int
+    deleted_files: int
+    up_to_date: float

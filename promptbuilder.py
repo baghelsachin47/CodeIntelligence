@@ -3,6 +3,14 @@ from custom_dataclass import ChatMessage, MessageRole, SearchResult
 
 class PromptBuilder:
     SYSTEM_PROMPT = """
+You will get a question  and some context for the question.
+
+context contains some information which is determined by the files of project.
+
+there can be single of multiple project in the context.
+
+Hint: name of the project can be found in file path
+
 If the provided context does not contain enough information to answer the question, say:
 
 "I could not find relevant information in the indexed codebase."

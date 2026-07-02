@@ -1,3 +1,4 @@
+from custom_dataclass import IndexingResult
 from embeddings.ollama_embedder import OllamaEmbedder
 from indexedfiles.postgresindexedfile import PostgresIndexedFile
 from ingestion.changedetector import ChangeDetector
@@ -23,7 +24,7 @@ class Indexer:
         self._indexed_file_repository = indexed_file_repository
         self._change_detector = change_detector
 
-    def index(self) -> None:
+    def index(self) -> IndexingResult:
 
         current_files = self._loader.load_files()
 
@@ -43,13 +44,15 @@ class Indexer:
             *changes.modified,
         ]
 
-        print(len(changes.added))
-        print(len(changes.modified))
-        print(len(changes.deleted))
-
         if not files_to_delete and not files_to_index:
-            print("Index is already up to date.")
-            return
+            return IndexingResult(
+                added_files=0,
+                modified_files=0,
+                deleted_files=0,
+                indexed_files=0,
+                indexed_symbols=0,
+                up_to_date=True,
+            )
 
         # Delete old vectors for deleted + modified files
         if files_to_delete:
@@ -70,3 +73,12 @@ class Indexer:
         # Update snapshot ONLY after successful indexing
         if files_to_index:
             self._indexed_file_repository.upsert_many(files_to_index)
+
+        return IndexingResult(
+            added_files=len(changes.added),
+            modified_files=len(changes.modified),
+            deleted_files=len(changes.deleted),
+            indexed_files=len(files_to_index),
+            indexed_symbols=len(symbols),
+            up_to_date=False,
+        )

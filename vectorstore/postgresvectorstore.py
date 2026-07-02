@@ -62,7 +62,7 @@ class PostgresVectorStore(BaseVectorStore):
             embedding_model=row["embedding_model"],
         )
 
-    def search(self, query_embedding: list[float], top_k: str = 10):
+    def search(self, query_embedding: list[float], top_k: str = 20):
         with self._conn.cursor(row_factory=dict_row) as cursor:
             cursor.execute(
                 _SEARCH_SQL, (Vector(query_embedding), Vector(query_embedding), top_k)

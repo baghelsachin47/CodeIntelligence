@@ -15,7 +15,7 @@ class Retriever:
     def retrieve(
         self,
         question: str,
-        top_k: int = 10,
+        top_k: int = 20,
     ) -> list[SearchResult]:
 
         query_embedding = self._embedder.embed_text(question)
